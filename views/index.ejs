@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Currency converter</title>
+    </head>
+    <body>
+        <h1>Currency converter</h1>
+
+        <section>
+            <form action="/convert" method="POST">
+                <label>USD Amount:</label>
+                <input type="number" name="usdAmount" required>
+
+                <label>Target currency:</label>
+                <select required name="currency">
+                    <% currencies.forEach((currency) => { %>
+                        <option value="<%= currency %>"><%= currency %></option>
+                    <% }) %>
+                </select>
+
+                <button type="submit">Convert</button>
+            </form>
+            <p>Equivalent amount in selected currency: <strong><%= convertedAmount ?? 0 %></strong></p>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>History of conversions</h2>
+            <table border="1">
+                <thead>
+                    <tr>
+                        <th>USD Amount</th>
+                        <th>Target Currency</th>
+                        <th>Rate</th>
+                        <th>Converted Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% conversions.forEach((conversion) => { %>
+                        <tr>
+                            <td><%= conversion.usd_amount %></td>
+                            <td><%= conversion.target_currency %></td>
+                            <td><%= conversion.rate %></td>
+                            <td><%= conversion.converted_amount %></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </section>
+    </body>
+</html>
